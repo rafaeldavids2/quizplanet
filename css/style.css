@@ -1,0 +1,439 @@
+/* =========================================================
+   QUIZ ESPACIAL - PLANETÁRIO UFSM
+   Paleta:
+   --azul-profundo   #0B1330  (fundo)
+   --azul-nebulosa   #1B1F4A  (fundo gradiente)
+   --roxo-nebulosa   #8B5FE6  (destaque)
+   --ciano-estelar   #45D9E0  (destaque)
+   --amarelo-estrela #FFD75E  (destaque / pontos)
+   --rosa-cometa     #FF6F91  (destaque lúdico / erro)
+   --verde-acerto    #5EE6A0  (acerto)
+   --branco-suave    #F5F7FF  (texto)
+   Tipografia: Baloo 2 (títulos, arredondada e divertida) + Nunito (corpo, amigável)
+   ========================================================= */
+
+:root {
+  --azul-profundo: #0B1330;
+  --azul-nebulosa: #1B1F4A;
+  --roxo-nebulosa: #8B5FE6;
+  --roxo-nebulosa-escuro: #5B3FA6;
+  --ciano-estelar: #45D9E0;
+  --amarelo-estrela: #FFD75E;
+  --rosa-cometa: #FF6F91;
+  --verde-acerto: #5EE6A0;
+  --branco-suave: #F5F7FF;
+  --sombra-cartao: 0 10px 30px rgba(0,0,0,0.35);
+  --raio-grande: 28px;
+  --raio-medio: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 30% 20%, var(--azul-nebulosa) 0%, var(--azul-profundo) 65%);
+  font-family: 'Nunito', sans-serif;
+  color: var(--branco-suave);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+h1, h2, .botao-principal, .titulo-principal, .titulo-secao {
+  font-family: 'Baloo 2', sans-serif;
+}
+
+#estrelas-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #ffffff 100%, transparent 0),
+    radial-gradient(2px 2px at 80% 10%, #ffffff 100%, transparent 0),
+    radial-gradient(1.5px 1.5px at 55% 60%, #ffffff 100%, transparent 0),
+    radial-gradient(2px 2px at 30% 80%, #ffffff 100%, transparent 0),
+    radial-gradient(1.5px 1.5px at 70% 40%, #ffffff 100%, transparent 0),
+    radial-gradient(1.5px 1.5px at 90% 75%, #ffffff 100%, transparent 0),
+    radial-gradient(1px 1px at 20% 55%, #ffffff 100%, transparent 0),
+    radial-gradient(1.5px 1.5px at 45% 15%, #ffffff 100%, transparent 0),
+    radial-gradient(1px 1px at 85% 55%, #ffffff 100%, transparent 0),
+    radial-gradient(1.5px 1.5px at 15% 90%, #ffffff 100%, transparent 0);
+  background-size: 100% 100%;
+  opacity: 0.7;
+  animation: cintilar 4s ease-in-out infinite alternate;
+}
+
+@keyframes cintilar {
+  from { opacity: 0.45; }
+  to   { opacity: 0.9; }
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.tela {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 4vw;
+}
+
+.tela.ativa {
+  display: flex;
+  animation: entrar 0.5s ease;
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.conteudo-central {
+  max-width: 640px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ---------- TELA ABERTURA ---------- */
+.mascote-boas-vindas {
+  font-size: clamp(64px, 12vw, 120px);
+  animation: flutuar 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(139,95,230,0.6));
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-18px) rotate(3deg); }
+}
+
+.titulo-principal {
+  font-size: clamp(32px, 6vw, 56px);
+  margin: 0;
+  background: linear-gradient(90deg, var(--ciano-estelar), var(--roxo-nebulosa), var(--rosa-cometa));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+}
+
+.subtitulo {
+  margin: 0;
+  font-size: clamp(16px, 2.6vw, 22px);
+  color: var(--amarelo-estrela);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.texto-boas-vindas {
+  font-size: clamp(15px, 2.2vw, 20px);
+  line-height: 1.5;
+  color: var(--branco-suave);
+  opacity: 0.9;
+  margin: 6px 0 10px;
+}
+
+.botao-principal {
+  background: linear-gradient(135deg, var(--roxo-nebulosa), var(--ciano-estelar));
+  color: #0B1330;
+  border: none;
+  padding: 18px 40px;
+  font-size: clamp(18px, 2.6vw, 24px);
+  font-weight: 700;
+  border-radius: 100px;
+  cursor: pointer;
+  box-shadow: 0 8px 0 var(--roxo-nebulosa-escuro), 0 12px 24px rgba(0,0,0,0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  color: #101433;
+  min-height: 64px;
+  touch-action: manipulation;
+}
+.botao-principal:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 var(--roxo-nebulosa-escuro), 0 6px 14px rgba(0,0,0,0.3);
+}
+
+/* ---------- TELA CADASTRO ---------- */
+.icone-tela { font-size: clamp(46px, 8vw, 70px); }
+
+.titulo-secao {
+  font-size: clamp(26px, 4.5vw, 38px);
+  margin: 0;
+  color: var(--branco-suave);
+}
+
+.texto-apoio {
+  color: var(--ciano-estelar);
+  font-weight: 700;
+  margin: 0 0 8px;
+  font-size: clamp(14px, 2vw, 18px);
+}
+
+#form-cadastro {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+}
+
+.campo span {
+  font-weight: 700;
+  font-size: clamp(13px, 1.8vw, 16px);
+  color: var(--amarelo-estrela);
+  padding-left: 6px;
+}
+
+.campo input {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: clamp(16px, 2.2vw, 19px);
+  font-family: 'Nunito', sans-serif;
+  border-radius: var(--raio-medio);
+  border: 2px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  color: var(--branco-suave);
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.campo input:focus {
+  border-color: var(--ciano-estelar);
+  background: rgba(255,255,255,0.14);
+}
+
+.campo input::placeholder { color: rgba(245,247,255,0.4); }
+
+.aviso-privacidade {
+  font-size: 12.5px;
+  opacity: 0.55;
+  margin-top: 4px;
+}
+
+/* ---------- TELA JOGO ---------- */
+#tela-jogo { flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 3vh 4vw; gap: 0; }
+
+.cabecalho-jogo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 18px;
+  font-family: 'Baloo 2', sans-serif;
+  font-size: clamp(16px, 2.4vw, 22px);
+}
+
+.info-progresso { color: var(--branco-suave); opacity: 0.85; }
+.separador { opacity: 0.5; margin: 0 2px; }
+.info-pontos { color: var(--amarelo-estrela); font-weight: 700; }
+
+/* Trilha astronauta -> nave */
+.trilha-espacial {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 26px;
+  height: 60px;
+}
+
+.linha-trilha {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.linha-trilha path {
+  fill: none;
+  stroke: rgba(255,255,255,0.25);
+  stroke-width: 3;
+  stroke-dasharray: 2 14;
+  stroke-linecap: round;
+}
+
+.astronauta-trilha, .nave-trilha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(26px, 4vw, 38px);
+  filter: drop-shadow(0 0 10px rgba(69,217,224,0.5));
+}
+.astronauta-trilha {
+  left: 3%;
+  transition: left 0.8s cubic-bezier(.4,1.4,.6,1);
+  z-index: 2;
+}
+.nave-trilha {
+  right: 1%;
+  z-index: 1;
+  animation: pulsarNave 2.4s ease-in-out infinite;
+}
+@keyframes pulsarNave {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(255,215,94,0.4)); }
+  50%      { filter: drop-shadow(0 0 20px rgba(255,215,94,0.9)); }
+}
+
+.cartao-pergunta {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--raio-grande);
+  padding: clamp(20px, 3vw, 36px);
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  box-shadow: var(--sombra-cartao);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.etiqueta-categoria {
+  display: inline-block;
+  align-self: flex-start;
+  background: linear-gradient(135deg, var(--roxo-nebulosa), var(--rosa-cometa));
+  color: white;
+  font-weight: 700;
+  font-size: clamp(12px, 1.6vw, 14px);
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 14px;
+}
+
+.texto-pergunta {
+  font-size: clamp(20px, 3vw, 30px);
+  line-height: 1.35;
+  margin: 0 0 20px;
+  color: var(--branco-suave);
+}
+
+.lista-alternativas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .lista-alternativas { grid-template-columns: 1fr 1fr; }
+}
+
+.botao-alternativa {
+  background: rgba(255,255,255,0.07);
+  border: 2px solid rgba(255,255,255,0.15);
+  color: var(--branco-suave);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: clamp(15px, 2vw, 18px);
+  text-align: left;
+  padding: 16px 20px;
+  border-radius: var(--raio-medio);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+  min-height: 60px;
+  touch-action: manipulation;
+}
+
+.botao-alternativa:active { transform: scale(0.98); }
+
+.botao-alternativa.selecionada {
+  border-color: var(--ciano-estelar);
+  background: rgba(69,217,224,0.15);
+}
+
+.botao-alternativa.correta {
+  border-color: var(--verde-acerto);
+  background: rgba(94,230,160,0.22);
+}
+
+.botao-alternativa.incorreta {
+  border-color: var(--rosa-cometa);
+  background: rgba(255,111,145,0.2);
+}
+
+.botao-alternativa:disabled { cursor: default; }
+
+.rodape-feedback {
+  max-width: 900px;
+  width: 100%;
+  margin: 18px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+}
+
+.mensagem-feedback {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: clamp(16px, 2.4vw, 22px);
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.mensagem-feedback.visivel { opacity: 1; }
+.mensagem-feedback.acerto { color: var(--verde-acerto); }
+.mensagem-feedback.erro { color: var(--rosa-cometa); }
+
+.botao-proxima {
+  padding: 14px 28px;
+  font-size: clamp(15px, 2vw, 18px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  min-height: 54px;
+}
+.botao-proxima.visivel { opacity: 1; pointer-events: auto; }
+
+/* ---------- TELA RESULTADO ---------- */
+.animacao-chegada {
+  font-size: clamp(60px, 10vw, 100px);
+  animation: chegarGirando 1s ease-out;
+}
+@keyframes chegarGirando {
+  from { transform: scale(0.3) rotate(-30deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.texto-resultado {
+  font-size: clamp(18px, 2.6vw, 24px);
+  margin: 0;
+}
+
+.medalha {
+  font-size: clamp(40px, 6vw, 60px);
+  margin: 4px 0;
+}
+
+.mensagem-motivacional {
+  color: var(--amarelo-estrela);
+  font-weight: 700;
+  font-size: clamp(15px, 2vw, 19px);
+  margin: 0 0 8px;
+}
+
+/* Utilidades de responsividade extra para telas bem pequenas */
+@media (max-height: 520px) {
+  .mascote-boas-vindas { font-size: 48px; }
+  #form-cadastro { gap: 10px; }
+}
