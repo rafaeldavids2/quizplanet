@@ -34,7 +34,19 @@ quiz-planetario/
 
 ## ✏️ Como editar as perguntas
 
-Abra `js/questions.js`. Cada pergunta segue este formato:
+Há duas formas de editar as perguntas — escolha a que for mais prática:
+
+**Opção A — pela planilha do Google (sem mexer em código)**
+Depois de configurar o Google Sheets (seção abaixo), siga o
+`PERGUNTAS-PASSO-A-PASSO.md`: ele cria uma aba "Perguntas" na sua
+planilha, onde qualquer pessoa pode adicionar, editar ou remover
+perguntas direto nas células. Essa é a forma recomendada para quem vai
+operar o quiz no dia a dia sem depender de programação.
+
+**Opção B — editando o arquivo `js/questions.js`**
+Esse arquivo é o banco de perguntas "de fábrica", sempre usado como
+ponto de partida (e como reserva, caso a planilha esteja indisponível).
+Cada pergunta segue este formato:
 
 ```js
 {
@@ -64,60 +76,84 @@ do arquivo (fácil trocar a paleta toda de uma vez):
 
 ```css
 :root {
-  --azul-profundo: #0B1330;
-  --roxo-nebulosa: #8B5FE6;
-  --ciano-estelar: #45D9E0;
-  --amarelo-estrela: #FFD75E;
-  --rosa-cometa: #FF6F91;
+  --indigo-profundo: #090C1F;
+  --cobre: #C9A15B;
+  --ciano: #4FB8C4;
+  --coral: #D97C6E;
+  --verde-acerto: #6FBF8B;
   ...
 }
 ```
 
-As fontes usadas são **Baloo 2** (títulos, arredondada e divertida — boa
-pegada infantil) e **Nunito** (textos, bem legível). Para trocar, edite o
+As fontes usadas são **Space Grotesk** (títulos, geométrica e com caráter
+espacial) e **Inter** (textos, neutra e bem legível). Para trocar, edite o
 link do Google Fonts no `index.html` e os `font-family` no `style.css`.
 
-## 📊 Conectando ao Google Sheets (salvar nome, contato e rede social)
+## 📊 Conectando ao Google Sheets (salvar nome, contato, rede e pontuação)
 
-O quiz já funciona sem isso (os cadastros ficam salvos no navegador como
+O quiz já funciona sem isso (os registros ficam salvos no navegador como
 backup). Para também cair automaticamente numa planilha do Google, siga:
+
+⚠️ **Importante:** o envio para a planilha acontece só no **final da
+rodada** (quando a pontuação final já existe), não na hora do cadastro.
+Cada linha da planilha corresponde a uma pessoa que completou as 10
+perguntas.
 
 ### Passo 1 — Crie a planilha
 1. Crie uma planilha nova no Google Sheets.
-2. Na primeira linha, crie as colunas: `nome`, `contato`, `rede`, `dataHora`.
+2. Renomeie a primeira aba para exatamente **`DadosQuizGeral`**.
+3. Na primeira linha dessa aba, crie estas colunas (a ordem entre elas não
+   importa mais — o script identifica cada uma pelo nome):
+   `Nome`, `Contato`, `RedeSocial`, `Pontuação`, `DataHora`.
 
-### Passo 2 — Crie o "Web App" com Google Apps Script
-1. Na planilha, vá em **Extensões → Apps Script**.
-2. Apague o conteúdo padrão e cole este código:
+### Passo 2 — Suba o código do Apps Script
+Siga o `RANKING-PASSO-A-PASSO.md` deste projeto — ele tem o passo a passo
+completo (colar o `apps-script.gs`, implantar como Web App, copiar a URL,
+colar em `js/sheets-config.js`, e testar).
 
-```javascript
-function doPost(e) {
-  const planilha = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  const dados = JSON.parse(e.postData.contents);
-  planilha.appendRow([dados.nome, dados.contato, dados.rede, dados.dataHora]);
-  return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-```
+> ⚠️ Se você já tinha uma implantação antiga: **não crie uma implantação
+> nova** (isso geraria outra URL). Vá em **Implantar → Gerenciar
+> implantações → ícone de lápis → Versão: Nova versão → Implantar**. A URL
+> continua a mesma.
 
-3. Clique em **Implantar → Nova implantação**.
-4. Em "Tipo", escolha **App da Web**.
-5. Em "Quem pode acessar", escolha **Qualquer pessoa**.
-6. Clique em **Implantar** e autorize as permissões pedidas.
-7. Copie a **URL do app da Web** gerada (algo como
-   `https://script.google.com/macros/s/XXXXXXX/exec`).
+### 🐛 Correção: pontuação caindo na coluna errada
+O `apps-script.gs` atual não depende mais da posição das colunas — ele lê
+o cabeçalho da aba `DadosQuizGeral` e escreve cada dado na coluna com o
+nome certo (mesmo que você reordene ou renomeie colunas depois). Também
+passou a usar sempre a aba chamada exatamente `DadosQuizGeral`, em vez de
+"a aba que estiver aberta no momento" — isso evita registros irem parar no
+lugar errado assim que a planilha tiver mais de uma aba (como a nova aba
+"Perguntas", explicada abaixo). Depois de colar o novo código, implante
+uma **nova versão** (não uma implantação nova) para a correção valer.
 
-### Passo 3 — Cole a URL no projeto
-Abra `js/sheets-config.js` e cole a URL:
+### 📋 Editar as perguntas pela planilha
+Veja o `PERGUNTAS-PASSO-A-PASSO.md` — ele cria uma aba "Perguntas" na sua
+planilha, editável por qualquer pessoa, e o quiz passa a usar as
+perguntas de lá automaticamente.
 
-```javascript
-const SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/XXXXXXX/exec";
-```
+### 🏆 Ranking (top 10) na tela de resultado + ranking global
+O quiz mostra dois lugares com o ranking, sempre a melhor pontuação de
+cada pessoa (pelo nome):
+- **Ao final de cada rodada:** um cartão com os **10 maiores pontuadores**.
+- **Botão "🏆 Ranking"**, no canto superior direito — aparece só na tela
+  inicial (antes de começar a jogar) e abre um popup com **todas as
+  pontuações registradas**, do maior para o menor.
 
-Pronto! Agora cada cadastro feito no quiz vai direto para a sua planilha,
-além de continuar guardando uma cópia local no navegador como segurança.
+**Se o ranking não aparecer** ("Não foi possível carregar o ranking
+agora"):
+- Confirme que implantou uma **nova versão** depois de colar o
+  `apps-script.gs` mais recente.
+- Teste a URL do Web App direto no navegador, com `?callback=teste` no
+  final. Deve aparecer `teste({"ranking":[...]})`. Se aparecer erro, o
+  problema está no Apps Script, não no quiz.
+- Abra o Console do navegador (F12) com o quiz aberto e veja se aparece
+  algum aviso sobre o ranking — a mensagem ajuda a identificar a causa.
+- Se você abre o `index.html` direto do computador (URL começando com
+  `file:///...`), alguns navegadores restringem esse tipo de requisição.
+  Nesse caso, rode o quiz por um servidor local (por exemplo, a extensão
+  **Live Server** do VSCode, citada mais abaixo).
 
-> 💡 Se quiser reaproveitar os cadastros que já ficaram salvos só no
+> 💡 Se quiser reaproveitar os registros que já ficaram salvos só no
 > navegador (antes de configurar o Sheets), abra o Console do navegador
 > (F12) na página do quiz e digite:
 > `copy(localStorage.getItem("quizPlanetarioCadastros"))` — isso copia os
@@ -145,10 +181,9 @@ além de continuar guardando uma cópia local no navegador como segurança.
 
 ## 💡 Ideias para o futuro (totalmente opcional)
 
-- Adicionar um placar dos melhores visitantes do dia (ranking).
-- Trocar os emojis 🧑‍🚀 🛸 por ilustrações próprias (basta trocar o emoji
-  pelo `<img src="assets/sua-imagem.svg">` nos elementos `.astronauta-trilha`
-  e `.nave-trilha` do `index.html`).
+- Trocar os ícones de constelação por ilustrações próprias, editando
+  diretamente os `<svg>` no `index.html` (astronauta, satélite, estação e
+  medalha).
 - Adicionar sons de acerto/erro (basta um `<audio>` e um `.play()` no `app.js`).
 
 Bom quiz e boa exploração espacial! 🌌

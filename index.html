@@ -3,50 +3,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Quiz Espacial - Planetário UFSM</title>
+<title>Quiz Espacial — Planetário UFSM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<div id="estrelas-fundo"></div>
+<svg class="ceu-estrelado" id="ceu-estrelado" aria-hidden="true"></svg>
 
 <div id="app">
 
+  <!-- BOTÃO FIXO: abre o ranking global (só aparece na tela de abertura) -->
+  <button class="botao-ranking-topo visivel" id="btn-ranking-global" type="button">🏆 Ranking</button>
+
   <!-- TELA 1: ABERTURA -->
   <section id="tela-abertura" class="tela ativa">
+
+    <svg class="constelacoes-decorativas" id="constelacoes-decorativas" aria-hidden="true"></svg>
+
     <div class="conteudo-central">
-      <div class="mascote-boas-vindas" aria-hidden="true">🧑‍🚀</div>
+      <svg class="icone-constelacao icone-orion-interativo" id="icone-orion-interativo" viewBox="-40 -55 280 340" aria-hidden="false" role="img" aria-label="Constelação de Órion — toque em uma estrela para saber mais">
+        <polygon class="silhueta-guerreiro" points="100,-8 118,0 128,35 175,15 192,-8 150,45 135,130 150,225 140,250 100,245 60,250 50,225 65,130 50,45 10,-10 35,18 72,35 82,0"/>
+        <g class="linhas-constelacao">
+          <line x1="100" y1="24" x2="62" y2="52"/>
+          <line x1="100" y1="24" x2="140" y2="47"/>
+          <line x1="62" y1="52" x2="76" y2="132"/>
+          <line x1="140" y1="47" x2="124" y2="146"/>
+          <line x1="76" y1="132" x2="100" y2="139"/>
+          <line x1="100" y1="139" x2="124" y2="146"/>
+          <line x1="76" y1="132" x2="56" y2="224"/>
+          <line x1="124" y1="146" x2="134" y2="219"/>
+          <line x1="100" y1="139" x2="98" y2="163"/>
+          <!-- cajado (braço erguido a partir de Betelgeuse) -->
+          <line x1="62" y1="52" x2="46" y2="24"/>
+          <line x1="46" y1="24" x2="30" y2="2"/>
+          <line x1="30" y1="2" x2="14" y2="-24"/>
+          <!-- escudo (braço estendido a partir de Bellatrix) -->
+          <line x1="140" y1="47" x2="158" y2="22"/>
+          <line x1="158" y1="22" x2="178" y2="2"/>
+          <line x1="178" y1="2" x2="190" y2="30"/>
+          <line x1="190" y1="30" x2="176" y2="54"/>
+        </g>
+        <g class="pontos-constelacao estrelas-orion">
+          <circle cx="100" cy="24" r="3" data-estrela="meissa"/>
+          <circle cx="62" cy="52" r="5.4" data-estrela="betelgeuse"/>
+          <circle cx="140" cy="47" r="4.4" data-estrela="bellatrix"/>
+          <circle cx="76" cy="132" r="3.4" data-estrela="mintaka"/>
+          <circle cx="100" cy="139" r="3.4" data-estrela="alnilam"/>
+          <circle cx="124" cy="146" r="3.4" data-estrela="alnitak"/>
+          <circle cx="98" cy="163" r="3" class="ponto-nebulosa" data-estrela="nebulosa"/>
+          <circle cx="56" cy="224" r="4.8" data-estrela="rigel"/>
+          <circle cx="134" cy="219" r="4" data-estrela="saiph"/>
+          <!-- cajado -->
+          <circle cx="46" cy="24" r="2" class="ponto-secundario"/>
+          <circle cx="30" cy="2" r="2.8" data-estrela="chi2"/>
+          <circle cx="14" cy="-24" r="2.6" data-estrela="chi1"/>
+          <!-- escudo -->
+          <circle cx="158" cy="22" r="2" class="ponto-secundario"/>
+          <circle cx="178" cy="2" r="2.8" data-estrela="pi3"/>
+          <circle cx="190" cy="30" r="2.6" data-estrela="pi5"/>
+          <circle cx="176" cy="54" r="2.4" data-estrela="pi6"/>
+        </g>
+        <!-- alvos de toque maiores (invisíveis), para facilitar o clique na tela touch -->
+        <g class="alvos-toque-orion">
+          <circle cx="100" cy="24" r="16" data-estrela="meissa"/>
+          <circle cx="62" cy="52" r="18" data-estrela="betelgeuse"/>
+          <circle cx="140" cy="47" r="18" data-estrela="bellatrix"/>
+          <circle cx="76" cy="132" r="16" data-estrela="mintaka"/>
+          <circle cx="100" cy="139" r="16" data-estrela="alnilam"/>
+          <circle cx="124" cy="146" r="16" data-estrela="alnitak"/>
+          <circle cx="98" cy="163" r="16" data-estrela="nebulosa"/>
+          <circle cx="56" cy="224" r="18" data-estrela="rigel"/>
+          <circle cx="134" cy="219" r="18" data-estrela="saiph"/>
+          <circle cx="30" cy="2" r="15" data-estrela="chi2"/>
+          <circle cx="14" cy="-24" r="15" data-estrela="chi1"/>
+          <circle cx="178" cy="2" r="15" data-estrela="pi3"/>
+          <circle cx="190" cy="30" r="15" data-estrela="pi5"/>
+          <circle cx="176" cy="54" r="15" data-estrela="pi6"/>
+        </g>
+      </svg>
+      <p class="dica-toque">Toque em uma estrela para conhecê-la</p>
+      <p class="eyebrow">Planetário UFSM</p>
       <h1 class="titulo-principal">Quiz Espacial</h1>
-      <p class="subtitulo">Planetário da UFSM</p>
-      <p class="texto-boas-vindas">Vamos viajar pelo espaço respondendo perguntas? Acerte todas e ajude nosso astronauta a chegar até a nave! 🚀</p>
-      <button class="botao-principal" id="btn-comecar">Começar aventura</button>
+      <p class="texto-boas-vindas">Dez perguntas separam você da estação orbital. Responda, acompanhe a trajetória e descubra quanto você sabe sobre o universo.</p>
+      <button class="botao-principal" id="btn-comecar">Iniciar trajetória</button>
     </div>
   </section>
 
   <!-- TELA 2: CADASTRO -->
   <section id="tela-cadastro" class="tela">
-    <div class="conteudo-central">
-      <div class="icone-tela">👋</div>
-      <h2 class="titulo-secao">Antes de embarcar...</h2>
-      <p class="texto-apoio">Conta pra gente quem é você!</p>
+    <div class="conteudo-central conteudo-formulario">
+      <p class="eyebrow">Antes de embarcar</p>
+      <h2 class="titulo-secao">Identificação da tripulação</h2>
+      <p class="texto-apoio">Preencha os dados para iniciar sua missão.</p>
       <form id="form-cadastro" novalidate>
         <label class="campo">
-          <span>Seu nome</span>
-          <input type="text" id="input-nome" placeholder="Ex: Ana Estrela" required autocomplete="off">
+          <span>Nome</span>
+          <input type="text" id="input-nome" placeholder="Seu nome completo" required autocomplete="off">
         </label>
         <label class="campo">
           <span>Telefone / WhatsApp</span>
-          <input type="tel" id="input-contato" placeholder="(55) 99999-9999" required autocomplete="off" inputmode="tel">
+          <input type="tel" id="input-contato" placeholder="(55) 99999-9999" required autocomplete="off" inputmode="numeric" maxlength="15">
+          <small class="erro-campo" id="erro-contato"></small>
         </label>
         <label class="campo">
-          <span>Seu Instagram (ou outra rede social)</span>
+          <span>Instagram (ou outra rede social)</span>
           <input type="text" id="input-rede" placeholder="@seu.usuario" required autocomplete="off">
         </label>
-        <button type="submit" class="botao-principal">Embarcar no foguete 🚀</button>
+        <button type="submit" class="botao-principal">Confirmar e começar</button>
       </form>
-      <p class="aviso-privacidade">Seus dados são usados apenas para o planetário entrar em contato sobre novidades. 💫</p>
+      <p class="aviso-privacidade">Os dados são usados apenas pelo planetário para contato sobre futuras atividades.</p>
     </div>
   </section>
 
@@ -54,19 +121,36 @@
   <section id="tela-jogo" class="tela">
     <div class="cabecalho-jogo">
       <div class="info-progresso">
-        <span id="numero-pergunta">Pergunta 1</span> <span class="separador">/</span> <span id="total-perguntas">10</span>
+        <span class="rotulo-cabecalho">Pergunta</span>
+        <span class="valor-cabecalho"><span id="numero-pergunta">1</span><span class="separador">/</span><span id="total-perguntas">10</span></span>
       </div>
-      <div class="info-pontos">⭐ <span id="pontuacao">0</span></div>
+      <div class="info-pontos">
+        <span class="rotulo-cabecalho">Acertos</span>
+        <span class="valor-cabecalho" id="pontuacao">0</span>
+      </div>
     </div>
 
-    <!-- Trilha espacial: astronauta -> nave -->
-    <div class="trilha-espacial" id="trilha-espacial">
-      <svg class="linha-trilha" viewBox="0 0 1000 60" preserveAspectRatio="none">
-        <path id="caminho-pontilhado" d="M 30 30 L 970 30" />
-      </svg>
-      <div class="astronauta-trilha" id="astronauta-trilha">🧑‍🚀</div>
-      <div class="nave-trilha" id="nave-trilha">🛸</div>
-    </div>
+    <!-- Trilha orbital: satélite -> estação -->
+    <svg class="trilha-espacial" id="trilha-espacial" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true">
+      <path id="caminho-orbital" d="M 40 78 Q 500 14 960 78"/>
+      <g id="marcadores-perguntas"></g>
+
+      <g id="icone-estacao" class="icone-orbital">
+        <circle cx="0" cy="0" r="15" class="estacao-nucleo"/>
+        <line x1="-26" y1="0" x2="-15" y2="0" class="estacao-haste"/>
+        <line x1="26" y1="0" x2="15" y2="0" class="estacao-haste"/>
+        <rect x="-26" y="-9" width="11" height="18" rx="2" class="estacao-painel"/>
+        <rect x="15" y="-9" width="11" height="18" rx="2" class="estacao-painel"/>
+      </g>
+
+      <g id="icone-satelite-trilha" class="icone-orbital">
+        <circle cx="0" cy="0" r="7" class="satelite-nucleo"/>
+        <line x1="-16" y1="0" x2="-7" y2="0" class="satelite-haste"/>
+        <line x1="16" y1="0" x2="7" y2="0" class="satelite-haste"/>
+        <rect x="-16" y="-5" width="7" height="10" class="satelite-painel"/>
+        <rect x="9" y="-5" width="7" height="10" class="satelite-painel"/>
+      </g>
+    </svg>
 
     <div class="cartao-pergunta" id="cartao-pergunta">
       <div class="etiqueta-categoria" id="etiqueta-categoria">Categoria</div>
@@ -78,22 +162,66 @@
 
     <div class="rodape-feedback" id="rodape-feedback">
       <div class="mensagem-feedback" id="mensagem-feedback"></div>
-      <button class="botao-principal botao-proxima" id="btn-proxima">Próxima pergunta →</button>
+      <button class="botao-principal botao-proxima" id="btn-proxima">Próxima pergunta</button>
     </div>
   </section>
 
   <!-- TELA 4: RESULTADO -->
   <section id="tela-resultado" class="tela">
     <div class="conteudo-central">
-      <div class="animacao-chegada" id="animacao-chegada">🛸</div>
-      <h2 class="titulo-secao" id="titulo-resultado">Missão cumprida!</h2>
-      <p class="texto-resultado" id="texto-resultado">Você acertou X de 10 perguntas!</p>
-      <div class="medalha" id="medalha">🏆</div>
+      <svg class="icone-constelacao icone-medalha" viewBox="0 0 140 140" id="icone-medalha" aria-hidden="true">
+        <circle cx="70" cy="70" r="46" class="medalha-anel"/>
+        <g class="linhas-constelacao">
+          <line x1="70" y1="34" x2="88" y2="58"/>
+          <line x1="88" y1="58" x2="70" y2="82"/>
+          <line x1="70" y1="82" x2="52" y2="58"/>
+          <line x1="52" y1="58" x2="70" y2="34"/>
+        </g>
+        <g class="pontos-constelacao">
+          <circle cx="70" cy="34" r="3.2"/>
+          <circle cx="88" cy="58" r="3.2"/>
+          <circle cx="70" cy="82" r="3.2"/>
+          <circle cx="52" cy="58" r="3.2"/>
+        </g>
+        <circle cx="70" cy="58" r="3.6" class="ponto-cabeca"/>
+      </svg>
+      <p class="eyebrow" id="titulo-resultado">Missão concluída</p>
+      <h2 class="titulo-secao" id="texto-resultado">Você acertou X de 10 perguntas</h2>
       <p class="mensagem-motivacional" id="mensagem-motivacional"></p>
+
+      <div class="secao-ranking" id="secao-ranking">
+        <p class="ranking-titulo">🏆 Top 10 maiores pontuadores</p>
+        <ol class="lista-ranking" id="lista-ranking">
+          <li class="ranking-carregando">Carregando ranking...</li>
+        </ol>
+      </div>
+
       <button class="botao-principal" id="btn-jogar-novamente">Jogar novamente</button>
     </div>
   </section>
 
+</div>
+
+<!-- POPUP: informações da estrela clicada na constelação de Órion -->
+<div class="popup-fundo" id="popup-fundo">
+  <div class="popup-estrela" role="dialog" aria-modal="true" aria-labelledby="popup-nome-estrela">
+    <button class="popup-fechar" id="popup-fechar" aria-label="Fechar">✕</button>
+    <p class="eyebrow" id="popup-tipo-estrela">Estrela</p>
+    <h3 class="popup-titulo" id="popup-nome-estrela">Nome da estrela</h3>
+    <p class="popup-texto" id="popup-texto-estrela">Curiosidade sobre a estrela.</p>
+  </div>
+</div>
+
+<!-- POPUP: ranking global (todas as pontuações, aberto pelo botão do topo) -->
+<div class="popup-fundo" id="popup-ranking-fundo">
+  <div class="popup-estrela popup-ranking" role="dialog" aria-modal="true" aria-labelledby="popup-ranking-titulo">
+    <button class="popup-fechar" id="popup-ranking-fechar" aria-label="Fechar">✕</button>
+    <p class="eyebrow">🏆 Ranking global</p>
+    <h3 class="popup-titulo" id="popup-ranking-titulo">Todas as pontuações</h3>
+    <ol class="lista-ranking lista-ranking-global" id="lista-ranking-global">
+      <li class="ranking-carregando">Carregando ranking...</li>
+    </ol>
+  </div>
 </div>
 
 <script src="js/questions.js"></script>
